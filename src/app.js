@@ -1,6 +1,8 @@
 const express = require("express");
 const helmet = require("helmet");
+const cookieParser = require("cookie-parser");
 const AppError = require("./utils/AppError");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
@@ -8,6 +10,7 @@ const app = express();
 app.use(helmet()); // sets secure HTTP Headers
 app.use(express.json({ limit: "10kb" })); // parse JSON body, limit size
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 // Health Check
 app.get("/api/v1/health", (req, res) => {
@@ -15,6 +18,7 @@ app.get("/api/v1/health", (req, res) => {
 });
 
 // Routes
+app.use("/api/v1/auth", authRoutes);
 
 // Unmatched Routes
 app.all("*splat", (req, res, next) => {
